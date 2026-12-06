@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoAsthma — Cycling, Designer Apparel &amp; Repair System</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-receipt, #printable-receipt * { visibility: visible; }
+      #printable-receipt { position: fixed; inset: 0; width: 100%; background: white; padding: 24px; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL NAVIGATION ==================== -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center shadow-inner group-hover:bg-teal-500 transition">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="5.5" cy="17.5" r="3.5" /><circle cx="18.5" cy="17.5" r="3.5" />
+              <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-lg font-extrabold tracking-tight">No<span class="text-teal-400">Asthma</span></span>
+            <span class="hidden sm:inline-block ml-2 text-[11px] font-medium uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">510 Capstone</span>
+          </div>
+        </a>
+
+        <!-- Role Switcher Pills -->
+        <nav class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700 overflow-x-auto">
+          <button onclick="navigate('#home')" id="nav-role-public" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">Public</button>
+          <button onclick="navigate('#customer/catalogue')" id="nav-role-customer" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">Customer Portal</button>
+          <button onclick="navigate('#employee')" id="nav-role-employee" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">Employee Portal</button>
+        </nav>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="navigate('#customer/checkout')" class="relative p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="Customer Cart & Checkout">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="nav-cart-badge" class="hidden absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+          <div id="nav-active-user" class="hidden md:flex items-center gap-2 pl-2 border-l border-slate-700 text-xs text-slate-300"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breadcrumb Bar -->
+    <div class="bg-slate-800/70 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between text-xs text-slate-300">
+        <div id="breadcrumb-trail" class="flex items-center gap-2 flex-wrap"></div>
+        <div id="uc-indicator" class="hidden sm:block text-[11px] font-mono text-teal-300"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEW CONTAINER ==================== -->
+  <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="font-semibold text-slate-700">NoAsthma Systems Analysis Prototype</span>
+        <span>&bull;</span>
+        <a href="#about" class="hover:text-teal-600">About</a>
+        <a href="#contact" class="hover:text-teal-600">Contact</a>
+        <a href="#customer/noasthma" class="hover:text-teal-600">Apparel &amp; Merch</a>
+        <a href="#employee/pos" class="hover:text-teal-600">POS</a>
+        <a href="#employee/repair" class="hover:text-teal-600">Repair Tablet</a>
+      </div>
+      <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600 font-medium transition">
+        Reset Demo Data
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== REUSABLE MODAL ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="modal-title" class="text-base font-bold text-slate-900"></h3>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto custom-scroll flex-1"></div>
+      <div id="modal-footer" class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'noasthma_db_v2';
+    const TAX_RATE = 0.0825;
+
+    /* -------------------- 1. ERD-ALIGNED SEED DATA -------------------- */
+    function getSeedData() {
+      return {
+        active_customer_id: 1,
+        active_employee_id: 2,
+        active_repair_id: 1001,
+        customers: [
+          { customer_id: 1, name: 'John Smith', email: 'john.smith@example.com', phone: '(805) 555-0142', address: '742 Evergreen Terrace, Thousand Oaks, CA' },
+          { customer_id: 2, name: 'Maya Lin', email: 'maya.lin@example.com', phone: '(805) 555-0198', address: '210 Moorpark Rd, Thousand Oaks, CA' }
+        ],
+        bicycles: [
+          { bicycle_id: 101, customer_id: 1, serial_number: 'NA-2026-88412', model: 'Trailblazer Carbon 29', wheel_size: '29"', brake_type: 'Hydraulic Disc' },
+          { bicycle_id: 102, customer_id: 1, serial_number: 'NA-2025-55109', model: 'NoAsthma AeroE Commuter', wheel_size: '700c', brake_type: 'Hydraulic Disc' },
+          { bicycle_id: 103, customer_id: 2, serial_number: 'NA-2026-77301', model: 'Summit Gravel Pro', wheel_size: '700c', brake_type: 'Mechanical Disc' }
+        ],
+        employees: [
+          { employee_id: 1, name: 'Alex Rivera', role: 'Sales Associate (POS)' },
+          { employee_id: 2, name: 'Samira Patel', role: 'Lead Mechanic' }
+        ],
+        inventory_items: [
+          // TopBike Flagship Bicycles
+          { inventory_item_id: 1, upc: '884920100101', sku: 'TB-MTB-2901', name: 'Trailblazer Carbon 29 MTB', category: 'TopBike', compatibility_group: 'wheel_29', quantity_on_hand: 6, unit_price: 2499.00, discount_rate: 0, reorder_level: 2, is_online: true, eta: '05/18/2026', description: 'Full-suspension 29" carbon trail bike with 140mm travel and 12-speed drivetrain.' },
+          { inventory_item_id: 2, upc: '884920100102', sku: 'TB-RD-7002', name: 'Apex Aero Road Pro', category: 'TopBike', compatibility_group: 'wheel_700c', quantity_on_hand: 4, unit_price: 3150.00, discount_rate: 0, reorder_level: 2, is_online: false, eta: '', description: 'Wind-tunnel sculpted carbon road bike with electronic shifting and hydraulic disc brakes.' },
+          { inventory_item_id: 3, upc: '884920100103', sku: 'TB-GRV-7003', name: 'Summit Gravel Explorer', category: 'TopBike', compatibility_group: 'wheel_700c', quantity_on_hand: 8, unit_price: 1799.00, discount_rate: 0, reorder_level: 3, is_online: true, eta: '05/20/2026', description: 'All-road alloy adventure bike with flared bars and wide 45mm tire clearance.' },
+          // NoAsthma Clean-Air E-Bikes & Gear
+          { inventory_item_id: 4, upc: '884920200201', sku: 'NA-EBK-5001', name: 'NoAsthma Breeze E-Commuter', category: 'NoAsthma', compatibility_group: 'wheel_700c', quantity_on_hand: 5, unit_price: 2299.00, discount_rate: 0, reorder_level: 2, is_online: true, eta: '05/15/2026', description: 'Whisper-quiet torque-sensing pedal assist e-bike engineered for effortless low-strain climbs.' },
+          { inventory_item_id: 5, upc: '884920200202', sku: 'NA-EBK-5002', name: 'NoAsthma Horizon Step-Thru E-Bike', category: 'NoAsthma', compatibility_group: 'wheel_700c', quantity_on_hand: 3, unit_price: 1995.00, discount_rate: 0, reorder_level: 2, is_online: true, eta: '05/19/2026', description: 'Upright posture frame with 65-mile battery range and integrated air-quality handlebar display.' },
+          { inventory_item_id: 6, upc: '884920200203', sku: 'NA-MSK-1001', name: 'NoAsthma HEPA Pro Cycling Mask', category: 'NoAsthma', compatibility_group: 'universal', quantity_on_hand: 24, unit_price: 68.00, discount_rate: 0, reorder_level: 8, is_online: false, eta: '', description: 'Ultra-breathable dual-valve sports mask filtering pollen, dust, and urban particulates.' },
+          // Parts & Components
+          { inventory_item_id: 7, upc: '884920300301', sku: 'PT-BRK-ROT180', name: 'Brake Rotor 180mm (Front)', category: 'Part', compatibility_group: 'disc_brake', quantity_on_hand: 14, unit_price: 42.00, discount_rate: 0, reorder_level: 5, is_online: false, eta: '', description: 'Stainless steel 6-bolt 180mm hydraulic disc brake rotor.' },
+          { inventory_item_id: 8, upc: '884920300302', sku: 'PT-BRK-PAD01', name: 'Brake Pads Sintered (Front)', category: 'Part', compatibility_group: 'disc_brake', quantity_on_hand: 19, unit_price: 24.50, discount_rate: 0, reorder_level: 6, is_online: false, eta: '', description: 'High-heat metallic disc brake pads for wet and dry stopping power.' },
+          { inventory_item_id: 9, upc: '884920300303', sku: 'PT-TIR-29X24', name: '29" x 2.4" Tubeless MTB Tire', category: 'Part', compatibility_group: 'wheel_29', quantity_on_hand: 11, unit_price: 74.00, discount_rate: 0, reorder_level: 4, is_online: false, eta: '', description: 'Aggressive knobby trail tire specifically for 29-inch rims.' },
+          { inventory_item_id: 10, upc: '884920300304', sku: 'PT-TUB-700C', name: '700c Presta Road Inner Tube', category: 'Part', compatibility_group: 'wheel_700c', quantity_on_hand: 2, unit_price: 12.00, discount_rate: 0, reorder_level: 5, is_online: false, eta: '', description: 'Lightweight 700x25-32c road inner tube with 48mm Presta valve.' },
+          { inventory_item_id: 11, upc: '884920300305', sku: 'PT-CHN-12SPD', name: '12-Speed HollowPin Chain', category: 'Part', compatibility_group: 'drivetrain_12', quantity_on_hand: 9, unit_price: 58.00, discount_rate: 0, reorder_level: 3, is_online: false, eta: '', description: 'Precision-machined 12-speed chain with quick-link connector.' },
+          { inventory_item_id: 12, upc: '884920300306', sku: 'PT-FRK-CRB01', name: 'Carbon Trail Fork 140mm', category: 'Part', compatibility_group: 'wheel_29', quantity_on_hand: 3, unit_price: 420.00, discount_rate: 0, reorder_level: 2, is_online: false, eta: '', description: 'Tapered carbon steerer suspension fork.' },
+          { inventory_item_id: 13, upc: '884920300307', sku: 'PT-DRV-12SPD', name: '12-Speed Pro Drivetrain Group', category: 'Part', compatibility_group: 'drivetrain_12', quantity_on_hand: 5, unit_price: 380.00, discount_rate: 0, reorder_level: 2, is_online: false, eta: '', description: 'Complete 12-speed cassette, derailleur, chain, and shifter.' },
+          { inventory_item_id: 14, upc: '884920300308', sku: 'PT-HYD-KIT01', name: 'Hydraulic Disc Brake Kit', category: 'Part', compatibility_group: 'disc_brake', quantity_on_hand: 7, unit_price: 195.00, discount_rate: 0, reorder_level: 3, is_online: false, eta: '', description: 'Pre-bled front and rear 4-piston hydraulic brake set.' },
+          // New NoAsthma Designer Cycling Apparel & Branded Merchandise
+          { inventory_item_id: 15, upc: '884920400401', sku: 'NA-APP-JRS01', name: 'NoAsthma AeroPro Cycling Jersey', category: 'Apparel', compatibility_group: 'apparel', sizes: ['S', 'M', 'L', 'XL'], quantity_on_hand: 18, unit_price: 129.00, discount_rate: 0, reorder_level: 5, is_online: true, eta: '05/14/2026', description: 'Designer ultra-breathable Italian micro-mesh cycling jersey with reflective NoAsthma piping.' },
+          { inventory_item_id: 16, upc: '884920400402', sku: 'NA-APP-BIB02', name: 'NoAsthma Apex Carbon Bib Shorts', category: 'Apparel', compatibility_group: 'apparel', sizes: ['S', 'M', 'L', 'XL'], quantity_on_hand: 14, unit_price: 155.00, discount_rate: 0, reorder_level: 4, is_online: true, eta: '05/14/2026', description: 'Ergonomic multi-density endurance chamois with laser-cut compression leg grippers.' },
+          { inventory_item_id: 17, upc: '884920400403', sku: 'NA-APP-JKT03', name: 'NoAsthma WindShield Packable Jacket', category: 'Apparel', compatibility_group: 'apparel', sizes: ['S', 'M', 'L', 'XL'], quantity_on_hand: 10, unit_price: 175.00, discount_rate: 0, reorder_level: 3, is_online: true, eta: '05/16/2026', description: 'Featherweight water-repellent designer cycling shell with ventilated mesh back panel.' },
+          { inventory_item_id: 18, upc: '884920400404', sku: 'NA-APP-GLV04', name: 'NoAsthma BreathTech Cycling Gloves', category: 'Apparel', compatibility_group: 'apparel', sizes: ['S', 'M', 'L', 'XL'], quantity_on_hand: 22, unit_price: 42.00, discount_rate: 0, reorder_level: 6, is_online: true, eta: '05/13/2026', description: 'Gel-padded palm gloves with high-airflow perforated upper and microfiber thumb wipe.' },
+          { inventory_item_id: 19, upc: '884920500501', sku: 'NA-MRC-BTL05', name: 'NoAsthma Insulated Studio Bottle (24oz)', category: 'Merch', compatibility_group: 'merch', quantity_on_hand: 35, unit_price: 28.00, discount_rate: 0, reorder_level: 10, is_online: true, eta: '05/12/2026', description: 'BPA-free double-wall insulated cycling bidon with matte minimalist NoAsthma branding.' },
+          { inventory_item_id: 20, upc: '884920500502', sku: 'NA-MRC-BND06', name: 'NoAsthma Podium Cap & Canvas Tote Set', category: 'Merch', compatibility_group: 'merch', quantity_on_hand: 16, unit_price: 54.00, discount_rate: 0, reorder_level: 5, is_online: true, eta: '05/13/2026', description: 'Signature cotton cycling casquette paired with a heavyweight branded studio tote bag.' }
+        ],
+        repair_orders: [
+          {
+            repair_order_id: 1001,
+            customer_id: 1,
+            bicycle_id: 101,
+            employee_id: 2,
+            repair_type: 'Quick',
+            status: 'In Progress',
+            created_at: new Date(Date.now() - 45 * 60000).toISOString(),
+            quote: {
+              quote_id: 5001,
+              version: 1,
+              labor_total: 65.00,
+              status: 'Approved',
+              items: [
+                { inventory_item_id: 7, name: 'Brake Rotor 180mm (Front)', quantity: 1, unit_price: 42.00 },
+                { inventory_item_id: 8, name: 'Brake Pads Sintered (Front)', quantity: 1, unit_price: 24.50 }
+              ]
+            },
+            logs: [
+              { timestamp: '09:15 AM', employee: 'Samira Patel', note: 'Checked in Trailblazer Carbon 29. Front rotor warped 1.5mm; pads glazed.' },
+              { timestamp: '09:32 AM', employee: 'Samira Patel', note: 'Removed front wheel and caliper; prepped hub for new 180mm rotor.' }
+            ]
+          },
+          {
+            repair_order_id: 1002,
+            customer_id: 2,
+            bicycle_id: 103,
+            employee_id: 2,
+            repair_type: 'Full Tune-Up',
+            status: 'Open',
+            created_at: new Date(Date.now() - 120 * 60000).toISOString(),
+            quote: {
+              quote_id: 5002,
+              version: 1,
+              labor_total: 110.00,
+              status: 'Pending',
+              items: [
+                { inventory_item_id: 11, name: '12-Speed HollowPin Chain', quantity: 1, unit_price: 58.00 }
+              ]
+            },
+            logs: [
+              { timestamp: '08:05 AM', employee: 'Samira Patel', note: 'Drivetrain skipping under load; chain stretch measured at 0.75%.' }
+            ]
+          }
+        ],
+        customer_cart: [
+          {
+            inventory_item_id: 15,
+            sku: 'NA-APP-JRS01',
+            name: 'NoAsthma AeroPro Cycling Jersey (Size M)',
+            size: 'M',
+            unit_price: 129.00,
+            quantity: 1,
+            discount: 0,
+            is_online: true,
+            shipping: 15.00,
+            eta: '05/14/2026',
+            compatibility_group: 'apparel'
+          }
+        ],
+        pos_cart: [
+          {
+            line_id: 1,
+            inventory_item_id: 15,
+            sku: 'NA-APP-JRS01',
+            name: 'NoAsthma AeroPro Cycling Jersey',
+            unit_price: 129.00,
+            quantity: 1,
+            discount: 0,
+            is_online: true,
+            shipping: 15.00,
+            eta: '05/14/2026',
+            qoh: 18,
+            details: 'Designer ultra-breathable Italian micro-mesh cycling jersey.',
+            expanded: true,
+            is_repair: false,
+            compatibility_group: 'apparel'
+          },
+          {
+            line_id: 2,
+            inventory_item_id: 6,
+            sku: 'NA-MSK-1001',
+            name: 'NoAsthma HEPA Pro Cycling Mask',
+            unit_price: 68.00,
+            quantity: 2,
+            discount: 0,
+            is_online: false,
+            shipping: 0,
+            eta: '',
+            qoh: 24,
+            details: 'In-store pickup item. Dual-valve particulate filtration.',
+            expanded: false,
+            is_repair: false,
+            compatibility_group: 'universal'
+          },
+          {
+            line_id: 3,
+            inventory_item_id: null,
+            sku: 'REP-1001',
+            name: 'Repair/Custom — Front Brake Service',
+            serial_number: 'NA-2026-88412',
+            unit_price: 131.50,
+            quantity: 1,
+            discount: 0,
+            is_online: false,
+            shipping: 0,
+            eta: '',
+            qoh: 1,
+            details: 'Repair Order #1001: 180mm Front Rotor + Sintered Pads + Quick Labor.',
+            expanded: true,
+            is_repair: true,
+            repair_order_id: 1001,
+            compatibility_group: 'disc_brake'
+          }
+        ],
+        pos_selected_line_id: 1,
+        invoices: [
+          {
+            invoice_id: 9001,
+            customer_id: 1,
+            repair_order_id: null,
+            status: 'Paid',
+            payment_method: 'Card',
+            created_at: '2026-04-28 02:14 PM',
+            paid_at: '2026-04-28 02:15 PM',
+            subtotal: 68.00,
+            shipping: 0,
+            discount: 0,
+            tax: 5.61,
+            total_amount: 73.61,
+            items: [
+              { description: 'NoAsthma HEPA Pro Cycling Mask', quantity: 1, line_total: 68.00 }
+            ]
+          }
+        ]
+      };
+    }
+
+    /* -------------------- 2. STATE & HELPERS -------------------- */
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Resetting corrupt localStorage', e);
+      }
+      const seed = getSeedData();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      } catch (e) {
+        console.warn('localStorage unavailable', e);
+      }
+      return seed;
+    }
+
+    let db = loadDB();
+
+    function saveDB(data = db) {
+      db = data;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        console.warn('Could not persist to localStorage', e);
+      }
+      updateNavbarIndicators();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      db = getSeedData();
+      saveDB(db);
+      showToast('Demo database reset to default ERD seed data.', 'info');
+      renderRoute();
+    }
+
+    function fmt(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getActiveCustomer() {
+      return db.customers.find(c => c.customer_id === db.active_customer_id) || db.customers[0];
+    }
+
+    function getActiveEmployee() {
+      return db.employees.find(e => e.employee_id === db.active_employee_id) || db.employees[0];
+    }
+
+    function getActiveRepair() {
+      return db.repair_orders.find(r => r.repair_order_id === db.active_repair_id) || db.repair_orders[0];
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-teal-700 text-white border-teal-800',
+        error: 'bg-red-600 text-white border-red-700',
+        warning: 'bg-amber-500 text-slate-950 border-amber-600',
+        info: 'bg-slate-800 text-white border-slate-900'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = '') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml || `<button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Close</button>`;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function itemIconSVG(category, isRepair) {
+      if (isRepair) {
+        return `<svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>`;
+      }
+      if (category === 'Apparel') {
+        return `<svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 3.5L2 6.5l2.5 4 2-1.2V20.5h11V9.3l2 1.2 2.5-4-4.5-3-2.5 2a4 4 0 01-6 0l-2.5-2z"/></svg>`;
+      }
+      if (category === 'Merch') {
+        return `<svg class="w-8 h-8 text-teal-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>`;
+      }
+      if (category === 'NoAsthma') {
+        return `<svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`;
+      }
+      return `<svg class="w-8 h-8 text-slate-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+
+    /* -------------------- 3. ROUTING & BREADCRUMBS -------------------- */
+    const ROUTE_META = {
+      '#home': { role: 'public', crumbs: [['NoAsthma Home', '#home']], uc: 'Site Map Root' },
+      '#about': { role: 'public', crumbs: [['NoAsthma Home', '#home'], ['About', '#about']], uc: 'Public Info' },
+      '#contact': { role: 'public', crumbs: [['NoAsthma Home', '#home'], ['About', '#about'], ['Contact', '#contact']], uc: 'Customer Inquiry' },
+      '#customer/catalogue': { role: 'customer', crumbs: [['NoAsthma Home', '#home'], ['Customer Portal', '#customer/catalogue'], ['TopBike Catalogue', '#customer/catalogue']], uc: 'UC-6, UC-10' },
+      '#customer/noasthma': { role: 'customer', crumbs: [['NoAsthma Home', '#home'], ['Customer Portal', '#customer/catalogue'], ['NoAsthma Apparel & Merch', '#customer/noasthma']], uc: 'UC-10' },
+      '#customer/repairs': { role: 'customer', crumbs: [['NoAsthma Home', '#home'], ['Customer Portal', '#customer/catalogue'], ['Repair Portal', '#customer/repairs']], uc: 'UC-1, UC-2' },
+      '#customer/account': { role: 'customer', crumbs: [['NoAsthma Home', '#home'], ['Customer Portal', '#customer/catalogue'], ['View Account', '#customer/account']], uc: 'UC-7, UC-8, UC-14' },
+      '#customer/checkout': { role: 'customer', crumbs: [['NoAsthma Home', '#home'], ['Customer Portal', '#customer/catalogue'], ['Billing and Checkout', '#customer/checkout']], uc: 'UC-9, UC-10, UC-11, UC-12, UC-23' },
+      '#employee': { role: 'employee', crumbs: [['NoAsthma Home', '#home'], ['Employee Portal', '#employee']], uc: 'Staff Hub' },
+      '#employee/pos': { role: 'employee', crumbs: [['NoAsthma Home', '#home'], ['Employee Portal', '#employee'], ['Sales System (POS)', '#employee/pos']], uc: 'UC-3, UC-8..19, UC-23' },
+      '#employee/lookup': { role: 'employee', crumbs: [['NoAsthma Home', '#home'], ['Employee Portal', '#employee'], ['Sales System', '#employee/pos'], ['Item Lookup', '#employee/lookup']], uc: 'UC-3, UC-4, UC-5, UC-13' },
+      '#employee/repair': { role: 'employee', crumbs: [['NoAsthma Home', '#home'], ['Employee Portal', '#employee'], ['Repair System (Tablet)', '#employee/repair']], uc: 'UC-1, UC-2, UC-20..24' },
+      '#employee/manuals': { role: 'employee', crumbs: [['NoAsthma Home', '#home'], ['Employee Portal', '#employee'], ['Repair System', '#employee/repair'], ['Repair Manuals', '#employee/manuals']], uc: 'UC-22' }
+    };
+
+    let repairTimerInterval = null;
+    let noAsthmaFilter = 'All';
+    let lookupQuery = '';
+    let lookupCategory = 'All';
+
+    function navigate(hash) {
+      window.location.hash = hash;
+    }
+
+    function updateNavbarIndicators() {
+      if (!db) return;
+      const hash = window.location.hash || '#home';
+      const meta = ROUTE_META[hash] || ROUTE_META['#home'];
+      ['public', 'customer', 'employee'].forEach(r => {
+        const btn = document.getElementById(`nav-role-${r}`);
+        if (!btn) return;
+        if (meta.role === r) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-teal-600 text-white shadow';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700';
+        }
+      });
+
+      const count = db.customer_cart.reduce((s, i) => s + i.quantity, 0);
+      const badge = document.getElementById('nav-cart-badge');
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      const userEl = document.getElementById('nav-active-user');
+      if (userEl) {
+        if (meta.role === 'employee') {
+          const emp = getActiveEmployee();
+          userEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-orange-400"></span><span>${emp.name}</span>`;
+        } else {
+          const cust = getActiveCustomer();
+          userEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-teal-400"></span><span>${cust.name}</span>`;
+        }
+      }
+
+      const trailEl = document.getElementById('breadcrumb-trail');
+      if (trailEl) {
+        trailEl.innerHTML = meta.crumbs.map(([label, href], idx) => {
+          const isLast = idx === meta.crumbs.length - 1;
+          return `${idx > 0 ? '<span class="text-slate-500">/</span>' : ''}<a href="${href}" class="${isLast ? 'text-white font-semibold' : 'hover:text-teal-300'}">${label}</a>`;
+        }).join('');
+      }
+      const ucEl = document.getElementById('uc-indicator');
+      if (ucEl) ucEl.textContent = `Active Scope: ${meta.uc}`;
+    }
+
+    function renderRoute() {
+      if (repairTimerInterval) {
+        clearInterval(repairTimerInterval);
+        repairTimerInterval = null;
+      }
+      const hash = window.location.hash || '#home';
+      const app = document.getElementById('app');
+      updateNavbarIndicators();
+
+      switch (hash) {
+        case '#home': app.innerHTML = renderHome(); break;
+        case '#about': app.innerHTML = renderAbout(); break;
+        case '#contact': app.innerHTML = renderContact(); break;
+        case '#customer/catalogue': app.innerHTML = renderCustomerHub('catalogue', renderTopBikeCatalogue()); break;
+        case '#customer/noasthma': app.innerHTML = renderCustomerHub('noasthma', renderNoAsthmaCatalogue()); break;
+        case '#customer/repairs': app.innerHTML = renderCustomerHub('repairs', renderRepairPortal()); break;
+        case '#customer/account': app.innerHTML = renderCustomerHub('account', renderViewAccount()); break;
+        case '#customer/checkout': app.innerHTML = renderCustomerHub('checkout', renderBillingCheckout()); break;
+        case '#employee': app.innerHTML = renderEmployeePortal(); break;
+        case '#employee/pos': app.innerHTML = renderSalesPOS(); break;
+        case '#employee/lookup': app.innerHTML = renderItemLookup(); break;
+        case '#employee/repair':
+          app.innerHTML = renderRepairTablet();
+          startRepairShopTimer();
+          break;
+        case '#employee/manuals': app.innerHTML = renderRepairManuals(); break;
+        default: app.innerHTML = renderHome(); break;
+      }
+    }
+
+    /* -------------------- 4. PUBLIC VIEWS -------------------- */
+    function renderHome() {
+      const featured = db.inventory_items.filter(i => i.category === 'TopBike' || i.category === 'NoAsthma').slice(0, 3);
+      const featuredApparel = db.inventory_items.filter(i => i.category === 'Apparel' || i.category === 'Merch').slice(0, 3);
+      return `
+        <section class="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-8 sm:p-12 mb-8 shadow-xl">
+          <div class="max-w-2xl relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold mb-4 border border-teal-500/30">Bicycles &bull; Designer Cycling Apparel &bull; Certified Repair</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">Ride Further with <span class="text-teal-400">NoAsthma</span></h1>
+            <p class="text-slate-300 text-sm sm:text-base mb-6">Explore our clean-air e-bikes, flagship mountain and road bicycles, the new NoAsthma designer cycling clothing &amp; branded merchandise studio, or launch our integrated Employee POS and Mechanic Repair Tablet.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigate('#customer/noasthma')" class="px-5 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold shadow-lg transition">Shop NoAsthma Apparel &amp; Merch</button>
+              <button onclick="navigate('#customer/catalogue')" class="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow-lg transition">Shop Bikes &amp; Parts</button>
+              <button onclick="openBikeCustomizer()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-semibold transition">Customize a Bike (UC-6)</button>
+              <button onclick="navigate('#employee')" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-semibold transition">Employee Portal</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Site Map Portal Cards -->
+        <h2 class="text-lg font-bold text-slate-900 mb-4">System Portals (Site Map Entry Points)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4 font-bold">01</div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">About &amp; Contact</h3>
+              <p class="text-xs text-slate-600 mb-4">Learn about NoAsthma, our designer cycling apparel studio, clean-air cycling mission, and send inquiries.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigate('#about')" class="flex-1 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">About Us</button>
+              <button onclick="navigate('#contact')" class="flex-1 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">Contact</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-teal-200 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 font-bold">02</div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Customer Portal</h3>
+              <p class="text-xs text-slate-600 mb-4">Shop the NoAsthma designer clothing &amp; merch line, browse bicycles, customize builds, submit repair orders, and checkout.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigate('#customer/noasthma')" class="flex-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold">Apparel &amp; Merch</button>
+              <button onclick="navigate('#customer/catalogue')" class="flex-1 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Bikes &amp; Portal</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-orange-200 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center mb-4 font-bold">03</div>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Employee Portal</h3>
+              <p class="text-xs text-slate-600 mb-4">Launch the touch-friendly Sales System (POS), Inventory Item Lookup, Mechanic's Repair Tablet, and Service Manuals.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigate('#employee/pos')" class="flex-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold">Sales POS</button>
+              <button onclick="navigate('#employee/repair')" class="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">Repair Tablet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Designer Clothing Drop -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900">New Drop: NoAsthma Designer Cycling Apparel &amp; Merch</h2>
+          <button onclick="navigate('#customer/noasthma')" class="text-xs font-bold text-teal-700 hover:text-teal-900">Shop Full Collection &rarr;</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          ${featuredApparel.map(item => `
+            <div class="bg-white rounded-2xl border border-orange-200 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition">
+              <div>
+                <div class="h-28 rounded-xl bg-orange-50/70 flex items-center justify-center mb-4">${itemIconSVG(item.category, false)}</div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">NoAsthma ${item.category}</span>
+                <h3 class="text-base font-bold text-slate-900 mt-0.5">${item.name}</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">${item.description}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-lg font-extrabold text-slate-900">${fmt(item.unit_price)}</span>
+                <button onclick="navigate('#customer/noasthma')" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Select Size / Shop</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Featured Bikes -->
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Featured Bicycles</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          ${featured.map(item => `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="h-32 rounded-xl bg-slate-100 flex items-center justify-center mb-4">${itemIconSVG(item.category, false)}</div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">${item.category}</span>
+                <h3 class="text-base font-bold text-slate-900 mt-0.5">${item.name}</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">${item.description}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-lg font-extrabold text-slate-900">${fmt(item.unit_price)}</span>
+                <button onclick="addToCustomerCart(${item.inventory_item_id})" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Add to Cart</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Our Story</span>
+            <h1 class="text-3xl font-extrabold text-slate-900 mt-1 mb-4">NoAsthma — Built for Breathable Performance</h1>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">NoAsthma is a full-service bicycle retailer, designer cycling apparel house, custom build studio, and certified repair workshop. Our unified information system connects online customers, in-store Point of Sale (POS) associates, and workshop mechanics in real time.</p>
+            <div class="p-5 rounded-xl bg-teal-50 border border-teal-200 mb-6">
+              <h3 class="text-sm font-bold text-teal-900 mb-1">The NoAsthma Designer Apparel &amp; Clean-Air Line</h3>
+              <p class="text-xs text-teal-800 leading-relaxed">From ultra-breathable Italian micro-mesh cycling jerseys and wind-resistant shells to pedal-assist e-bikes and HEPA cycling filtration gear, every NoAsthma product is crafted to elevate comfort, style, and respiratory ease on every ride.</p>
+            </div>
+            <button onclick="navigate('#contact')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Go to Contact Page &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
+          <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Contact NoAsthma</h1>
+          <p class="text-xs text-slate-500 mb-6">Questions about our designer cycling apparel sizing, custom builds, e-bikes, or repair turnarounds? Send us a message.</p>
+          <form onsubmit="event.preventDefault(); showToast('Message sent! Our NoAsthma team will reply within 1 business day.', 'success'); this.reset();" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <input type="text" required placeholder="John Smith" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <input type="email" required placeholder="john.smith@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Inquiry Type</label>
+              <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option>Designer Apparel &amp; Merch Sizing</option>
+                <option>Custom Bike Build</option>
+                <option>Repair &amp; Service Quote</option>
+                <option>NoAsthma E-Bike Demo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Message</label>
+              <textarea rows="4" required placeholder="How can we help?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow">Send Inquiry</button>
+          </form>
+        </div>
+      `;
+    }
+
+    /* -------------------- 5. CUSTOMER PORTAL -------------------- */
+    function renderCustomerHub(activeTab, contentHtml) {
+      const tabs = [
+        ['catalogue', 'TopBike Catalogue', '#customer/catalogue'],
+        ['noasthma', 'NoAsthma Apparel & Merch', '#customer/noasthma'],
+        ['repairs', 'Repair Portal', '#customer/repairs'],
+        ['account', 'View Account', '#customer/account'],
+        ['checkout', 'Billing & Checkout', '#customer/checkout']
+      ];
+      return `
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div class="flex flex-wrap gap-1.5">
+            ${tabs.map(([id, label, href]) => `
+              <button onclick="navigate('${href}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${activeTab === id ? 'bg-teal-600 text-white shadow' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">${label}</button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-500">Active Customer:</span>
+            <select onchange="db.active_customer_id=Number(this.value); saveDB(); renderRoute();" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700">
+              ${db.customers.map(c => `<option value="${c.customer_id}" ${c.customer_id === db.active_customer_id ? 'selected' : ''}>${c.name}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        ${contentHtml}
+      `;
+    }
+
+    function renderTopBikeCatalogue() {
+      const bikes = db.inventory_items.filter(i => i.category === 'TopBike' || i.category === 'Part');
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">TopBike Catalogue</h1>
+            <p class="text-xs text-slate-500">Performance bicycles &amp; precision workshop components synced with live inventory.</p>
+          </div>
+          <button onclick="openBikeCustomizer()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow flex items-center gap-2">
+            <span>Customize Bike (UC-6)</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${bikes.map(item => `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${item.category === 'TopBike' ? 'bg-teal-50 text-teal-700' : 'bg-slate-100 text-slate-600'}">${item.category}</span>
+                  <span class="text-[11px] font-semibold ${item.quantity_on_hand <= item.reorder_level ? 'text-red-600' : 'text-slate-500'}">QOH: ${item.quantity_on_hand}</span>
+                </div>
+                <div class="h-28 rounded-xl bg-slate-100 flex items-center justify-center mb-4">${itemIconSVG(item.category, false)}</div>
+                <h3 class="text-base font-bold text-slate-900">${item.name}</h3>
+                <p class="text-[11px] text-slate-400 font-mono mb-2">SKU: ${item.sku} &bull; ${item.is_online ? 'Online Ship' : 'In-Store'}</p>
+                <p class="text-xs text-slate-600 mb-4">${item.description}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-lg font-extrabold text-slate-900">${fmt(item.unit_price)}</span>
+                <button onclick="addToCustomerCart(${item.inventory_item_id})" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Add to Cart</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderNoAsthmaCatalogue() {
+      const allNoAsthma = db.inventory_items.filter(i => ['Apparel', 'Merch', 'NoAsthma'].includes(i.category));
+      const items = noAsthmaFilter === 'All'
+        ? allNoAsthma
+        : allNoAsthma.filter(i => i.category === noAsthmaFilter);
+
+      const filters = [
+        ['All', 'All NoAsthma'],
+        ['Apparel', 'Designer Cycling Apparel'],
+        ['Merch', 'Branded Merchandise'],
+        ['NoAsthma', 'E-Bikes & Clean-Air Gear']
+      ];
+
+      return `
+        <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-teal-900 to-teal-800 text-white p-6 sm:p-8 mb-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30 text-[11px] font-bold uppercase tracking-wider mb-2">New Season Studio Drop</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mb-1">NoAsthma Designer Apparel &amp; Merch</h1>
+            <p class="text-xs sm:text-sm text-teal-100 max-w-2xl">Technical cycling jerseys, endurance bib shorts, packable shells, branded studio merch, and clean-air e-bikes—synced live with store inventory.</p>
+          </div>
+          <button onclick="navigate('#customer/checkout')" class="shrink-0 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold shadow transition">View Cart &amp; Checkout &rarr;</button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          ${filters.map(([key, label]) => `
+            <button onclick="noAsthmaFilter='${key}'; renderRoute();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${noAsthmaFilter === key ? 'bg-teal-600 text-white shadow' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">${label}</button>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${items.map(item => `
+            <div class="bg-white rounded-2xl border ${item.category === 'Apparel' ? 'border-orange-200' : 'border-teal-200'} p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.category === 'Apparel' ? 'bg-orange-50 text-orange-700' : item.category === 'Merch' ? 'bg-slate-100 text-slate-700' : 'bg-teal-50 text-teal-700'}">
+                    ${item.category === 'NoAsthma' ? 'E-Bike / Gear' : 'Designer ' + item.category}
+                  </span>
+                  <span class="text-[11px] font-semibold ${item.quantity_on_hand <= item.reorder_level ? 'text-red-600' : 'text-teal-700'}">QOH: ${item.quantity_on_hand}</span>
+                </div>
+                <div class="h-32 rounded-xl ${item.category === 'Apparel' ? 'bg-orange-50/70' : 'bg-teal-50'} flex items-center justify-center mb-4">${itemIconSVG(item.category, false)}</div>
+                <h3 class="text-base font-bold text-slate-900">${item.name}</h3>
+                <p class="text-[11px] text-slate-400 font-mono mb-2">SKU: ${item.sku}</p>
+                <p class="text-xs text-slate-600 mb-4">${item.description}</p>
+              </div>
+              <div class="space-y-3 pt-3 border-t border-slate-100">
+                ${item.sizes ? `
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="size-select-${item.inventory_item_id}" class="text-xs font-bold text-slate-700">Size:</label>
+                    <select id="size-select-${item.inventory_item_id}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                      ${item.sizes.map(s => `<option value="${s}" ${s === 'M' ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                ` : ''}
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-extrabold text-slate-900">${fmt(item.unit_price)}</span>
+                  <button onclick="addToCustomerCart(${item.inventory_item_id}, document.getElementById('size-select-${item.inventory_item_id}')?.value || null)" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-xs transition">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // UC-6: Customize Bike Configurator
+    function openBikeCustomizer() {
+      const frames = db.inventory_items.filter(i => i.category === 'TopBike' || i.sku.startsWith('NA-EBK'));
+      const fork = db.inventory_items.find(i => i.inventory_item_id === 12);
+      const drive = db.inventory_items.find(i => i.inventory_item_id === 13);
+      const brake = db.inventory_items.find(i => i.inventory_item_id === 14);
+      const body = `
+        <p class="text-xs text-slate-500 mb-4">Select components below. Pricing is pulled live from NoAsthma inventory (UC-6).</p>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">1. Base Frame / Bike</label>
+            <select id="cfg-frame" onchange="recalcCustomBike()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
+              ${frames.map(f => `<option value="${f.inventory_item_id}" data-price="${f.unit_price}">${f.name} (${fmt(f.unit_price)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-700">2. Performance Upgrades (from Inventory)</label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <span class="text-xs font-medium"><input type="checkbox" id="cfg-fork" onchange="recalcCustomBike()" class="mr-2" />${fork.name} (QOH: ${fork.quantity_on_hand})</span>
+              <span class="text-xs font-bold text-teal-700">+${fmt(fork.unit_price)}</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <span class="text-xs font-medium"><input type="checkbox" id="cfg-drive" onchange="recalcCustomBike()" class="mr-2" />${drive.name} (QOH: ${drive.quantity_on_hand})</span>
+              <span class="text-xs font-bold text-teal-700">+${fmt(drive.unit_price)}</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <span class="text-xs font-medium"><input type="checkbox" id="cfg-brake" onchange="recalcCustomBike()" class="mr-2" />${brake.name} (QOH: ${brake.quantity_on_hand})</span>
+              <span class="text-xs font-bold text-teal-700">+${fmt(brake.unit_price)}</span>
+            </label>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Estimated Build Total</span>
+            <span id="cfg-total" class="text-xl font-extrabold text-teal-400">${fmt(frames[0].unit_price)}</span>
+          </div>
+        </div>
+      `;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveCustomBikeToCart()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Add Custom Build to Cart</button>
+      `;
+      openModal('Customize Bike Configuration (UC-6)', body, footer);
+    }
+
+    function recalcCustomBike() {
+      const sel = document.getElementById('cfg-frame');
+      let total = Number(sel.options[sel.selectedIndex].dataset.price || 0);
+      if (document.getElementById('cfg-fork').checked) total += db.inventory_items.find(i => i.inventory_item_id === 12).unit_price;
+      if (document.getElementById('cfg-drive').checked) total += db.inventory_items.find(i => i.inventory_item_id === 13).unit_price;
+      if (document.getElementById('cfg-brake').checked) total += db.inventory_items.find(i => i.inventory_item_id === 14).unit_price;
+      document.getElementById('cfg-total').textContent = fmt(total);
+    }
+
+    function saveCustomBikeToCart() {
+      const sel = document.getElementById('cfg-frame');
+      const base = db.inventory_items.find(i => i.inventory_item_id === Number(sel.value));
+      let total = base.unit_price;
+      const mods = [];
+      if (document.getElementById('cfg-fork').checked) { const x = db.inventory_items.find(i => i.inventory_item_id === 12); total += x.unit_price; mods.push('Carbon Fork'); }
+      if (document.getElementById('cfg-drive').checked) { const x = db.inventory_items.find(i => i.inventory_item_id === 13); total += x.unit_price; mods.push('12-Spd Group'); }
+      if (document.getElementById('cfg-brake').checked) { const x = db.inventory_items.find(i => i.inventory_item_id === 14); total += x.unit_price; mods.push('Hydraulic Brakes'); }
+
+      db.customer_cart.push({
+        inventory_item_id: base.inventory_item_id,
+        sku: 'CUSTOM-' + Math.floor(1000 + Math.random() * 9000),
+        name: `Custom ${base.name}${mods.length ? ' + ' + mods.join(', ') : ''}`,
+        unit_price: total,
+        quantity: 1,
+        discount: 0,
+        is_online: true,
+        shipping: 45.00,
+        eta: '05/25/2026',
+        compatibility_group: base.compatibility_group
+      });
+      saveDB();
+      closeModal();
+      showToast('Custom bike configuration saved and added to cart (UC-6).', 'success');
+      navigate('#customer/checkout');
+    }
+
+    function addToCustomerCart(invId, selectedSize = null) {
+      const item = db.inventory_items.find(i => i.inventory_item_id === invId);
+      if (!item) return;
+      const displayName = selectedSize ? `${item.name} (Size ${selectedSize})` : item.name;
+      const existing = db.customer_cart.find(c => c.inventory_item_id === invId && (c.size || null) === selectedSize);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        db.customer_cart.push({
+          inventory_item_id: item.inventory_item_id,
+          sku: item.sku,
+          name: displayName,
+          size: selectedSize,
+          unit_price: item.unit_price,
+          quantity: 1,
+          discount: 0,
+          is_online: item.is_online,
+          shipping: item.is_online ? 15.00 : 0,
+          eta: item.eta,
+          compatibility_group: item.compatibility_group
+        });
+      }
+      saveDB();
+      showToast(`Added "${displayName}" to cart (UC-10).`, 'success');
+    }
+
+    function renderRepairPortal() {
+      const cust = getActiveCustomer();
+      const myBikes = db.bicycles.filter(b => b.customer_id === cust.customer_id);
+      const myRepairs = db.repair_orders.filter(r => r.customer_id === cust.customer_id);
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <!-- Request New Repair (UC-1) -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs h-fit">
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">Request a Repair (UC-1)</h2>
+            <p class="text-xs text-slate-500 mb-4">New tickets immediately appear on the Mechanic's Repair Tablet.</p>
+            <form onsubmit="submitCustomerRepair(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Select Bicycle</label>
+                <select id="cust-rep-bike" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+                  ${myBikes.map(b => `<option value="${b.bicycle_id}">${b.model} (SN: ${b.serial_number})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Service Package</label>
+                <select id="cust-rep-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+                  <option value="Quick|65">Quick Safety / Brake Check ($65 labor)</option>
+                  <option value="Full Tune-Up|110">Full Drivetrain &amp; Wheel Tune-Up ($110 labor)</option>
+                  <option value="Overhaul|195">Complete Pro Overhaul ($195 labor)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Describe Issue</label>
+                <textarea id="cust-rep-note" rows="3" required placeholder="e.g., Front brake squealing, gears skipping..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow">Submit Repair Order</button>
+            </form>
+          </div>
+
+          <!-- Active Repairs & Quotes -->
+          <div class="lg:col-span-3 space-y-4">
+            <h2 class="text-lg font-extrabold text-slate-900">Your Repair Orders &amp; Quotes</h2>
+            ${myRepairs.length === 0 ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No repair orders yet.</div>` : myRepairs.map(r => {
+              const bike = db.bicycles.find(b => b.bicycle_id === r.bicycle_id);
+              const partsSum = r.quote.items.reduce((s, it) => s + it.unit_price * it.quantity, 0);
+              const total = partsSum + r.quote.labor_total;
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                      <span class="text-xs font-mono font-bold text-slate-500">RO #${r.repair_order_id}</span>
+                      <h3 class="text-base font-bold text-slate-900">${bike ? bike.model : 'Bicycle'} — ${r.repair_type}</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${r.status === 'Completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1 mb-3 border border-slate-200">
+                    <div class="font-semibold text-slate-700">Quote v${r.quote.version} (${r.quote.status})</div>
+                    ${r.quote.items.map(it => `<div class="flex justify-between text-slate-600"><span>${it.name} &times;${it.quantity}</span><span>${fmt(it.unit_price * it.quantity)}</span></div>`).join('')}
+                    <div class="flex justify-between text-slate-600"><span>Labor</span><span>${fmt(r.quote.labor_total)}</span></div>
+                    <div class="flex justify-between font-bold text-slate-900 pt-1 border-t border-slate-200"><span>Estimated Total</span><span>${fmt(total)}</span></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>Latest Log: ${r.logs.length ? r.logs[r.logs.length - 1].note : 'Awaiting mechanic inspection.'}</span>
+                    ${r.status === 'Completed' ? `<button onclick="navigate('#customer/account')" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-semibold">Pay Invoice</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitCustomerRepair(e) {
+      e.preventDefault();
+      const bikeId = Number(document.getElementById('cust-rep-bike').value);
+      const [type, labor] = document.getElementById('cust-rep-type').value.split('|');
+      const note = document.getElementById('cust-rep-note').value.trim();
+      const nextId = Math.max(1000, ...db.repair_orders.map(r => r.repair_order_id)) + 1;
+      db.repair_orders.unshift({
+        repair_order_id: nextId,
+        customer_id: db.active_customer_id,
+        bicycle_id: bikeId,
+        employee_id: 2,
+        repair_type: type,
+        status: 'Open',
+        created_at: new Date().toISOString(),
+        quote: { quote_id: 5000 + nextId, version: 1, labor_total: Number(labor), status: 'Pending', items: [] },
+        logs: [{ timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), employee: getActiveCustomer().name, note: 'Customer Request: ' + note }]
+      });
+      db.active_repair_id = nextId;
+      saveDB();
+      showToast(`Repair Order #${nextId} created and sent to Mechanic Tablet (UC-1).`, 'success');
+      renderRoute();
+    }
+
+    function renderViewAccount() {
+      const cust = getActiveCustomer();
+      const bikes = db.bicycles.filter(b => b.customer_id === cust.customer_id);
+      const invs = db.invoices.filter(i => i.customer_id === cust.customer_id);
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Profile (UC-14) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs h-fit">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-base font-extrabold text-slate-900">Account Profile</h2>
+              <button onclick="openEditCustomerModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Edit (UC-14)</button>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div><span class="text-slate-400">Name:</span> <strong class="text-slate-800">${cust.name}</strong></div>
+              <div><span class="text-slate-400">Email:</span> <span class="text-slate-700">${cust.email}</span></div>
+              <div><span class="text-slate-400">Phone:</span> <span class="text-slate-700">${cust.phone}</span></div>
+              <div><span class="text-slate-400">Address:</span> <span class="text-slate-700">${cust.address}</span></div>
+            </div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2">Registered Bicycles</h3>
+            <div class="space-y-2">
+              ${bikes.map(b => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                  <div class="font-bold text-slate-800">${b.model}</div>
+                  <div class="text-slate-500 font-mono text-[11px]">SN: ${b.serial_number} &bull; ${b.wheel_size}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Invoices (UC-7, UC-8, UC-11) -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+            <h2 class="text-base font-extrabold text-slate-900 mb-4">Invoices &amp; Payment History (UC-7, UC-8)</h2>
+            <div class="space-y-3">
+              ${invs.map(inv => `
+                <div class="p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono font-bold text-sm text-slate-900">Invoice #${inv.invoice_id}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${inv.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${inv.status}</span>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">${inv.created_at} &bull; ${inv.items.length} item(s) ${inv.repair_order_id ? `&bull; RO #${inv.repair_order_id}` : ''}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-extrabold text-slate-900 mr-2">${fmt(inv.total_amount)}</span>
+                    ${inv.status !== 'Paid' ? `<button onclick="payInvoiceNow(${inv.invoice_id})" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Pay Invoice (UC-8)</button>` : ''}
+                    <button onclick="openReceiptModal(${inv.invoice_id})" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">Receipt (UC-11)</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function payInvoiceNow(invoiceId) {
+      const inv = db.invoices.find(i => i.invoice_id === invoiceId);
+      if (!inv) return;
+      inv.status = 'Paid';
+      inv.payment_method = 'Card';
+      inv.paid_at = new Date().toLocaleString();
+      saveDB();
+      showToast(`Invoice #${invoiceId} paid via Card (UC-8).`, 'success');
+      renderRoute();
+      openReceiptModal(invoiceId);
+    }
+
+    function checkCartCompatibility(items) {
+      const groups = new Set(items.map(i => i.compatibility_group).filter(Boolean));
+      const issues = [];
+      if (groups.has('wheel_29') && groups.has('wheel_700c')) {
+        issues.push('Wheel Size Mismatch: Cart contains both 29" MTB and 700c Road components.');
+      }
+      return issues;
+    }
+
+    function renderBillingCheckout() {
+      const cart = db.customer_cart;
+      const subtotal = cart.reduce((s, i) => s + i.unit_price * i.quantity, 0);
+      const shipping = cart.reduce((s, i) => s + (i.shipping || 0), 0);
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + shipping + tax;
+      const issues = checkCartCompatibility(cart);
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-extrabold text-slate-900">Shopping Cart (UC-10)</h2>
+              <button onclick="runCompatibilityToast('customer')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Check Compatibility (UC-23)</button>
+            </div>
+            ${issues.length ? `<div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold">${issues.join('<br/>')}</div>` : ''}
+            ${cart.length === 0 ? `
+              <div class="text-center py-10 text-xs text-slate-500">
+                Your cart is empty. <button onclick="navigate('#customer/noasthma')" class="text-teal-600 font-bold underline">Shop Apparel &amp; Merch</button> or <button onclick="navigate('#customer/catalogue')" class="text-teal-600 font-bold underline">Browse Bikes</button>
+              </div>
+            ` : `
+              <div class="divide-y divide-slate-100">
+                ${cart.map((item, idx) => `
+                  <div class="py-4 flex items-center justify-between gap-4">
+                    <div>
+                      <div class="font-bold text-sm text-slate-900">${item.name}</div>
+                      <div class="text-[11px] font-mono text-slate-400">SKU: ${item.sku} ${item.is_online ? '&bull; Ships by ' + item.eta : '&bull; In-Store Pickup'}</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden">
+                        <button onclick="updateCustomerCartQty(${idx}, -1)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-200 text-xs font-bold">-</button>
+                        <span class="px-3 py-1 text-xs font-bold">${item.quantity}</span>
+                        <button onclick="updateCustomerCartQty(${idx}, 1)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-200 text-xs font-bold">+</button>
+                      </div>
+                      <span class="font-bold text-sm w-20 text-right">${fmt(item.unit_price * item.quantity)}</span>
+                      <button onclick="updateCustomerCartQty(${idx}, -999)" class="text-red-500 hover:text-red-700 text-xs font-bold">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Billing Summary -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs h-fit">
+            <h2 class="text-base font-extrabold text-slate-900 mb-4">Billing &amp; Payment (UC-9, UC-12)</h2>
+            <div class="space-y-2 text-xs mb-4">
+              <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+              <div class="flex justify-between text-slate-600"><span>Shipping</span><span>${fmt(shipping)}</span></div>
+              <div class="flex justify-between text-slate-600"><span>Tax (8.25%)</span><span>${fmt(tax)}</span></div>
+              <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200"><span>Total</span><span>${fmt(total)}</span></div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Payment Method (UC-12)</label>
+              <select id="cust-pay-method" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="Card">Credit / Debit Card</option>
+                <option value="Cash">Cash (Pay on Pickup)</option>
+              </select>
+            </div>
+            <button onclick="completeCustomerCheckout()" ${cart.length === 0 ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-300 text-white text-sm font-bold shadow">Complete Purchase (UC-9)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCustomerCartQty(idx, delta) {
+      const item = db.customer_cart[idx];
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) db.customer_cart.splice(idx, 1);
+      saveDB();
+      renderRoute();
+    }
+
+    function runCompatibilityToast(which) {
+      const items = which === 'pos' ? db.pos_cart : db.customer_cart;
+      const issues = checkCartCompatibility(items);
+      if (issues.length) showToast(issues[0], 'warning');
+      else showToast('Compatibility Check Passed: All cart items are compatible (UC-23).', 'success');
+    }
+
+    function completeCustomerCheckout() {
+      if (!db.customer_cart.length) return;
+      const method = document.getElementById('cust-pay-method').value;
+      const subtotal = db.customer_cart.reduce((s, i) => s + i.unit_price * i.quantity, 0);
+      const shipping = db.customer_cart.reduce((s, i) => s + (i.shipping || 0), 0);
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + shipping + tax;
+
+      // Decrement inventory QOH
+      db.customer_cart.forEach(c => {
+        const inv = db.inventory_items.find(i => i.inventory_item_id === c.inventory_item_id);
+        if (inv) inv.quantity_on_hand = Math.max(0, inv.quantity_on_hand - c.quantity);
+      });
+
+      const invId = Math.max(9000, ...db.invoices.map(i => i.invoice_id)) + 1;
+      db.invoices.unshift({
+        invoice_id: invId,
+        customer_id: db.active_customer_id,
+        repair_order_id: null,
+        status: 'Paid',
+        payment_method: method,
+        created_at: new Date().toLocaleString(),
+        paid_at: new Date().toLocaleString(),
+        subtotal, shipping, discount: 0, tax, total_amount: total,
+        items: db.customer_cart.map(c => ({ description: c.name, quantity: c.quantity, line_total: c.unit_price * c.quantity }))
+      });
+      db.customer_cart = [];
+      saveDB();
+      showToast(`Transaction Complete! Invoice #${invId} generated (UC-9).`, 'success');
+      renderRoute();
+      openReceiptModal(invId);
+    }
+
+    /* -------------------- 6. RECEIPT MODAL (UC-11) -------------------- */
+    function openReceiptModal(invoiceId) {
+      const inv = db.invoices.find(i => i.invoice_id === invoiceId);
+      if (!inv) return;
+      const cust = db.customers.find(c => c.customer_id === inv.customer_id) || getActiveCustomer();
+      const body = `
+        <div id="printable-receipt" class="font-mono text-xs text-slate-800 space-y-3 p-4 border border-dashed border-slate-300 rounded-xl bg-white">
+          <div class="text-center border-b border-dashed border-slate-300 pb-3">
+            <div class="text-lg font-extrabold tracking-tight">NOASTHMA CYCLING, APPAREL &amp; REPAIR</div>
+            <div>1000 Cycling Way, Thousand Oaks, CA</div>
+            <div>Receipt / Invoice #${inv.invoice_id}</div>
+            <div>${inv.paid_at || inv.created_at}</div>
+          </div>
+          <div>
+            <div>Customer: ${cust.name}</div>
+            <div>Payment: ${inv.payment_method || 'Unpaid'} (${inv.status})</div>
+          </div>
+          <div class="border-y border-dashed border-slate-300 py-2 space-y-1">
+            ${inv.items.map(it => `<div class="flex justify-between"><span>${it.description} x${it.quantity}</span><span>${fmt(it.line_total)}</span></div>`).join('')}
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between"><span>Subtotal:</span><span>${fmt(inv.subtotal)}</span></div>
+            ${inv.shipping ? `<div class="flex justify-between"><span>Shipping:</span><span>${fmt(inv.shipping)}</span></div>` : ''}
+            ${inv.discount ? `<div class="flex justify-between text-emerald-700"><span>Discounts:</span><span>-${fmt(inv.discount)}</span></div>` : ''}
+            <div class="flex justify-between"><span>Tax (8.25%):</span><span>${fmt(inv.tax)}</span></div>
+            <div class="flex justify-between text-sm font-extrabold border-t border-slate-300 pt-1"><span>TOTAL PAID:</span><span>${fmt(inv.total_amount)}</span></div>
+          </div>
+          <div class="text-center text-[10px] text-slate-500 pt-2">Thank you for riding with NoAsthma!</div>
+        </div>
+      `;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Close</button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Print Receipt (UC-11)</button>
+      `;
+      openModal(`Digital Receipt — Invoice #${inv.invoice_id} (UC-11)`, body, footer);
+    }
+
+    function openEditCustomerModal() {
+      const c = getActiveCustomer();
+      const body = `
+        <form id="edit-cust-form" class="space-y-3">
+          <div><label class="block text-xs font-bold mb-1">Full Name</label><input id="ec-name" value="${c.name}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" required /></div>
+          <div><label class="block text-xs font-bold mb-1">Email</label><input id="ec-email" value="${c.email}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" required /></div>
+          <div><label class="block text-xs font-bold mb-1">Phone</label><input id="ec-phone" value="${c.phone}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" required /></div>
+          <div><label class="block text-xs font-bold mb-1">Address</label><input id="ec-addr" value="${c.address}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" required /></div>
+        </form>
+      `;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveCustomerEdits()" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold">Save Changes (UC-14)</button>
+      `;
+      openModal('Edit Customer Information (UC-14)', body, footer);
+    }
+
+    function saveCustomerEdits() {
+      const c = getActiveCustomer();
+      c.name = document.getElementById('ec-name').value.trim();
+      c.email = document.getElementById('ec-email').value.trim();
+      c.phone = document.getElementById('ec-phone').value.trim();
+      c.address = document.getElementById('ec-addr').value.trim();
+      saveDB();
+      closeModal();
+      showToast('Customer profile updated (UC-14).', 'success');
+      renderRoute();
+    }
+
+    /* -------------------- 7. EMPLOYEE PORTAL HUB -------------------- */
+    function renderEmployeePortal() {
+      const lowStockCount = db.inventory_items.filter(i => i.quantity_on_hand <= i.reorder_level).length;
+      const openRepairs = db.repair_orders.filter(r => r.status !== 'Completed').length;
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-extrabold text-slate-900">Employee Portal</h1>
+          <p class="text-xs text-slate-500">Select a workstation terminal aligned with the NoAsthma Site Map.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 text-[11px] font-bold">Retail Counter</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-3 mb-1">Sales System (POS)</h2>
+              <p class="text-xs text-slate-600 mb-4">Touch-optimized checkout register matching the POS wireframe: barcode scanning, expandable line items, discounts, voids, and receipts.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigate('#employee/pos')" class="flex-1 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">Open Sales POS</button>
+              <button onclick="navigate('#employee/lookup')" class="flex-1 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold">Item Lookup (${lowStockCount} Low)</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-[11px] font-bold">Service Bay</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-3 mb-1">Repair System (Mechanic's Tablet)</h2>
+              <p class="text-xs text-slate-600 mb-4">Bench-ready tablet interface matching the Repair Tablet wireframe: live shop timer, parts allocation, compatibility charts, logs, and invoicing.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigate('#employee/repair')" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Open Repair Tablet (${openRepairs} Active)</button>
+              <button onclick="navigate('#employee/manuals')" class="flex-1 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold">Repair Manuals</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------- 8. SALES SYSTEM (POS) — MATCHES SKETCH -------------------- */
+    function renderSalesPOS() {
+      const cust = getActiveCustomer();
+      const lines = db.pos_cart;
+      const subtotal = lines.reduce((s, l) => s + l.unit_price * l.quantity, 0);
+      const shipping = lines.reduce((s, l) => s + (l.shipping || 0), 0);
+      const discounts = lines.reduce((s, l) => s + (l.discount || 0), 0);
+      const taxable = Math.max(0, subtotal - discounts);
+      const tax = taxable * TAX_RATE;
+      const totalOwed = taxable + shipping + tax;
+      const issues = checkCartCompatibility(lines);
+
+      return `
+        <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-lg overflow-hidden">
+          <!-- Top Bar Accent -->
+          <div class="h-1.5 w-full flex">
+            <div class="w-1/2 bg-teal-600"></div>
+            <div class="w-1/2 bg-orange-500"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
+            <!-- LEFT PANE (8 cols): Scrollable Line Items + Bottom Barcode Bar -->
+            <div class="lg:col-span-8 flex flex-col border-b lg:border-b-0 lg:border-r-2 border-slate-300">
+              ${issues.length ? `<div class="bg-amber-100 border-b border-amber-300 px-4 py-2 text-xs font-bold text-amber-900 flex items-center justify-between"><span>${issues[0]} (UC-23)</span></div>` : ''}
+
+              <!-- Scrollable Cart List -->
+              <div id="pos-scroll-pane" class="flex-1 overflow-y-auto custom-scroll divide-y-2 divide-slate-300 max-h-[540px]">
+                ${lines.length === 0 ? `
+                  <div class="p-12 text-center text-sm text-slate-400">
+                    POS Cart is empty. Scan a UPC/SKU below or click <strong>Item Search</strong>.
+                  </div>
+                ` : lines.map(line => {
+                  const selected = line.line_id === db.pos_selected_line_id;
+                  return `
+                    <div onclick="selectPosLine(${line.line_id})" class="transition cursor-pointer ${selected ? 'bg-teal-50/60 ring-2 ring-inset ring-teal-500' : 'bg-white hover:bg-slate-50'}">
+                      <div class="p-4 flex gap-4 items-start">
+                        <!-- Product Picture Box -->
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-slate-300 bg-slate-100 flex flex-col items-center justify-center shrink-0">
+                          ${itemIconSVG(line.sku.startsWith('NA-APP') ? 'Apparel' : line.sku.startsWith('NA-MRC') ? 'Merch' : line.sku.startsWith('NA') ? 'NoAsthma' : 'TopBike', line.is_repair)}
+                          <span class="text-[9px] text-slate-400 mt-1 font-mono">${line.is_repair ? 'REPAIR' : 'ITEM'}</span>
+                        </div>
+
+                        <!-- Center Info -->
+                        <div class="flex-1 min-w-0">
+                          <div class="flex flex-wrap justify-between gap-2">
+                            <div>
+                              <div class="font-bold text-sm text-slate-900">${line.name}</div>
+                              <div class="text-xs font-mono text-slate-500">${line.is_repair ? 'SN: ' + line.serial_number : 'SKU: ' + line.sku}</div>
+                              ${line.is_online ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">Online Order</span>` : ''}
+                              <div class="text-xs font-semibold text-slate-700 mt-1">QTY: ${line.quantity} ${line.discount > 0 ? `<span class="ml-2 text-emerald-700">(-${fmt(line.discount)} disc)</span>` : ''}</div>
+                            </div>
+                            <div class="text-right text-xs space-y-0.5">
+                              <div class="font-extrabold text-sm text-slate-900">Price: ${fmt(line.unit_price * line.quantity)}</div>
+                              ${line.is_online ? `<div class="text-slate-600">Shipping: ${fmt(line.shipping)}</div><div class="text-slate-500">ETA: ${line.eta}</div>` : ''}
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Expand Chevron -->
+                        <button onclick="event.stopPropagation(); togglePosExpand(${line.line_id})" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-700 self-end" title="Expand / Collapse">
+                          <svg class="w-5 h-5 transition-transform ${line.expanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                      </div>
+
+                      <!-- Expanded Drawer (Matches Sketch) -->
+                      ${line.expanded ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-12 border-t border-slate-300 bg-slate-50/90 text-xs">
+                          <div class="sm:col-span-6 p-3 border-b sm:border-b-0 sm:border-r border-slate-300">
+                            <div class="font-bold text-slate-700">QOH: ${line.qoh}</div>
+                            <div class="text-slate-500 mt-0.5">${line.details}</div>
+                          </div>
+                          ${line.is_repair ? `
+                            <button onclick="event.stopPropagation(); openPosRepairDetails(${line.repair_order_id})" class="sm:col-span-3 p-3 font-bold text-slate-800 hover:bg-slate-200 border-b sm:border-b-0 sm:border-r border-slate-300 transition">Repair Details</button>
+                          ` : `
+                            <button onclick="event.stopPropagation(); openPosDiscountModal(${line.line_id})" class="sm:col-span-3 p-3 font-bold text-slate-800 hover:bg-slate-200 border-b sm:border-b-0 sm:border-r border-slate-300 transition">Discount</button>
+                          `}
+                          <button onclick="event.stopPropagation(); voidPosItem(${line.line_id})" class="sm:col-span-3 p-3 font-bold text-red-600 hover:bg-red-50 transition">Void Item</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Bottom SKU / Barcode Scan Bar + Scroll Arrows (UC-3, UC-18) -->
+              <form onsubmit="scanPosBarcode(event)" class="border-t-2 border-slate-300 bg-slate-100 p-2.5 flex flex-wrap items-center gap-2">
+                <div class="flex-1 min-w-[180px] flex items-center gap-2 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+                  <span class="text-xs font-bold text-slate-500">SKU/UPC:</span>
+                  <input id="pos-sku-input" type="text" placeholder="Scan e.g. NA-APP-JRS01 or 884920400401" class="flex-1 text-xs font-mono focus:outline-none" />
+                </div>
+                <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+                  <span class="text-xs font-bold text-slate-500">Item QTY:</span>
+                  <input id="pos-qty-input" type="number" min="1" value="1" class="w-12 text-xs font-bold text-center focus:outline-none" />
+                </div>
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Scan (UC-3)</button>
+                <div class="flex items-center gap-1 ml-auto">
+                  <button type="button" onclick="scrollPosPane(-140)" class="p-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-200 text-slate-700" title="Scroll Up (UC-18)">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                  </button>
+                  <button type="button" onclick="scrollPosPane(140)" class="p-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-200 text-slate-700" title="Scroll Down (UC-18)">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- RIGHT PANE (4 cols): Customer Totals + 2x4 Action Grid (Matches Sketch) -->
+            <div class="lg:col-span-4 flex flex-col justify-between bg-slate-50">
+              <div class="p-5 space-y-3 border-b-2 border-slate-300 bg-white">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold text-slate-900">Customer: ${cust.name}</span>
+                  <button onclick="runCompatibilityToast('pos')" class="text-[11px] font-bold text-teal-700 hover:underline">Check Compat.</button>
+                </div>
+                <div class="text-xs space-y-1 text-slate-600">
+                  <div class="flex justify-between"><span>Subtotal:</span><span class="font-semibold text-slate-900">${fmt(subtotal)}</span></div>
+                  <div class="flex justify-between"><span>Shipping:</span><span class="font-semibold text-slate-900">${fmt(shipping)}</span></div>
+                  <div class="flex justify-between"><span>Discounts:</span><span class="font-semibold text-emerald-700">-${fmt(discounts)}</span></div>
+                  <div class="flex justify-between"><span>Tax (8.25%):</span><span class="font-semibold text-slate-900">${fmt(tax)}</span></div>
+                </div>
+                <div class="pt-2">
+                  <div class="text-xs font-bold text-slate-500 uppercase mb-1">Total Owed:</div>
+                  <div class="p-3 rounded-xl border-2 border-slate-300 bg-slate-50 text-2xl font-extrabold text-slate-900 font-mono text-right">${fmt(totalOwed)}</div>
+                </div>
+              </div>
+
+              <!-- 2x4 POS Button Grid -->
+              <div class="flex-1 flex flex-col">
+                <div class="grid grid-cols-2 border-b-2 border-slate-300 flex-1">
+                  <button onclick="checkoutPOS('Cash')" class="p-4 text-sm font-bold text-slate-900 bg-white hover:bg-teal-50 border-r border-b border-slate-300 transition">Cash</button>
+                  <button onclick="checkoutPOS('Card')" class="p-4 text-sm font-bold text-slate-900 bg-white hover:bg-teal-50 border-b border-slate-300 transition">Card</button>
+                  <button onclick="openPosDiscountModal(db.pos_selected_line_id)" class="p-4 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 border-r border-slate-300 transition">Discount</button>
+                  <button onclick="openPosOtherModal()" class="p-4 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition">Other</button>
+                </div>
+                <div class="h-2.5 bg-slate-200 border-b border-slate-300"></div>
+                <div class="grid grid-cols-2 border-b-2 border-slate-300">
+                  <button onclick="navigate('#employee/lookup')" class="p-4 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 border-r border-slate-300 transition">Item Search</button>
+                  <button onclick="openEditCustomerModal()" class="p-4 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition">Edit Customer</button>
+                </div>
+                <div class="h-2.5 bg-slate-200 border-b border-slate-300"></div>
+                <div class="grid grid-cols-2">
+                  <button onclick="voidPosSelection()" class="p-4 text-sm font-bold text-slate-700 bg-white hover:bg-slate-100 border-r border-slate-300 transition">Void Select</button>
+                  <button onclick="voidPosTransaction()" class="p-4 text-sm font-bold text-red-600 bg-white hover:bg-red-50 transition">Void Transaction</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPosLine(id) { db.pos_selected_line_id = id; saveDB(); renderRoute(); }
+    function togglePosExpand(id) {
+      const line = db.pos_cart.find(l => l.line_id === id);
+      if (line) { line.expanded = !line.expanded; saveDB(); renderRoute(); }
+    }
+    function scrollPosPane(px) {
+      const pane = document.getElementById('pos-scroll-pane');
+      if (pane) pane.scrollBy({ top: px, behavior: 'smooth' });
+    }
+    function voidPosSelection() {
+      db.pos_selected_line_id = null;
+      saveDB();
+      showToast('Item selection cleared (UC-15).', 'info');
+      renderRoute();
+    }
+    function voidPosItem(id) {
+      db.pos_cart = db.pos_cart.filter(l => l.line_id !== id);
+      if (db.pos_selected_line_id === id) db.pos_selected_line_id = null;
+      saveDB();
+      showToast('Item removed from POS cart (UC-17).', 'warning');
+      renderRoute();
+    }
+    function voidPosTransaction() {
+      db.pos_cart = [];
+      db.pos_selected_line_id = null;
+      saveDB();
+      showToast('Current transaction voided and cart cleared (UC-16).', 'error');
+      renderRoute();
+    }
+
+    function scanPosBarcode(e) {
+      e.preventDefault();
+      const q = document.getElementById('pos-sku-input').value.trim().toLowerCase();
+      const qty = Math.max(1, Number(document.getElementById('pos-qty-input').value || 1));
+      if (!q) return;
+      const item = db.inventory_items.find(i => i.sku.toLowerCase() === q || i.upc === q || i.name.toLowerCase().includes(q));
+      if (!item) { showToast(`No item matched SKU/UPC "${q}". Try NA-APP-JRS01.`, 'error'); return; }
+      addInventoryItemToPOS(item.inventory_item_id, qty);
+      document.getElementById('pos-sku-input').value = '';
+    }
+
+    function addInventoryItemToPOS(invId, qty = 1) {
+      const item = db.inventory_items.find(i => i.inventory_item_id === invId);
+      if (!item) return;
+      const existing = db.pos_cart.find(l => l.inventory_item_id === invId);
+      if (existing) {
+        existing.quantity += qty;
+        db.pos_selected_line_id = existing.line_id;
+      } else {
+        const nextId = Math.max(0, ...db.pos_cart.map(l => l.line_id)) + 1;
+        db.pos_cart.push({
+          line_id: nextId,
+          inventory_item_id: item.inventory_item_id,
+          sku: item.sku,
+          name: item.name,
+          unit_price: item.unit_price,
+          quantity: qty,
+          discount: 0,
+          is_online: item.is_online,
+          shipping: item.is_online ? 15.00 : 0,
+          eta: item.eta,
+          qoh: item.quantity_on_hand,
+          details: item.description,
+          expanded: true,
+          is_repair: false,
+          compatibility_group: item.compatibility_group
+        });
+        db.pos_selected_line_id = nextId;
+      }
+      saveDB();
+      showToast(`Scanned "${item.name}" x${qty} into POS (UC-3).`, 'success');
+      if (window.location.hash === '#employee/pos') renderRoute();
+    }
+
+    function openPosDiscountModal(lineId) {
+      const line = db.pos_cart.find(l => l.line_id === lineId);
+      if (!line) { showToast('Select an item in the POS cart first.', 'warning'); return; }
+      const body = `
+        <p class="text-xs text-slate-600 mb-3">Set manual dollar discount for <strong>${line.name}</strong> (Line Subtotal: ${fmt(line.unit_price * line.quantity)}).</p>
+        <input id="pos-disc-val" type="number" step="0.01" min="0" value="${line.discount || 0}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+      `;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="applyPosDiscount(${line.line_id})" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold">Apply Discount (UC-19)</button>
+      `;
+      openModal('Set Line Item Discount (UC-19)', body, footer);
+    }
+
+    function applyPosDiscount(lineId) {
+      const line = db.pos_cart.find(l => l.line_id === lineId);
+      const val = Math.max(0, Number(document.getElementById('pos-disc-val').value || 0));
+      if (line) {
+        line.discount = Math.min(val, line.unit_price * line.quantity);
+        saveDB();
+        closeModal();
+        showToast(`Applied ${fmt(line.discount)} discount (UC-19).`, 'success');
+        renderRoute();
+      }
+    }
+
+    function openPosRepairDetails(repairOrderId) {
+      const ro = db.repair_orders.find(r => r.repair_order_id === repairOrderId);
+      if (!ro) return;
+      const body = `
+        <div class="space-y-3 text-xs">
+          <div class="font-bold text-slate-900">Repair Order #${ro.repair_order_id} (${ro.status})</div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+            ${ro.quote.items.map(i => `<div class="flex justify-between"><span>${i.name} x${i.quantity}</span><span>${fmt(i.unit_price * i.quantity)}</span></div>`).join('')}
+            <div class="flex justify-between font-bold border-t border-slate-200 pt-1"><span>Labor</span><span>${fmt(ro.quote.labor_total)}</span></div>
+          </div>
+          <div class="font-bold text-slate-700">Mechanic Logs:</div>
+          ${ro.logs.map(l => `<div class="p-2 rounded bg-slate-50 border border-slate-200"><strong>${l.timestamp} (${l.employee}):</strong> ${l.note}</div>`).join('')}
+        </div>
+      `;
+      openModal(`Repair Details — RO #${ro.repair_order_id}`, body);
+    }
+
+    function openPosOtherModal() {
+      const unpaid = db.invoices.filter(i => i.status !== 'Paid');
+      const body = `
+        <div class="space-y-4 text-xs">
+          <div>
+            <h4 class="font-bold text-slate-800 mb-2">Load Unpaid Invoice / Repair Order (UC-7, UC-8)</h4>
+            ${unpaid.length === 0 ? `<p class="text-slate-500">No unpaid invoices waiting.</p>` : unpaid.map(inv => `
+              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 mb-2">
+                <span>Invoice #${inv.invoice_id} — ${fmt(inv.total_amount)}</span>
+                <button onclick="payInvoiceNow(${inv.invoice_id}); closeModal();" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-semibold">Pay Now</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-3 border-t border-slate-200 flex gap-2">
+            <button onclick="closeModal(); runCompatibilityToast('pos');" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-semibold">Check Compatibility (UC-23)</button>
+            <button onclick="closeModal(); navigate('#employee/repair');" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-semibold">Switch to Repair Tablet</button>
+          </div>
+        </div>
+      `;
+      openModal('POS Other Actions', body);
+    }
+
+    function checkoutPOS(method) {
+      if (!db.pos_cart.length) { showToast('Add items to the POS cart before completing payment.', 'warning'); return; }
+      const subtotal = db.pos_cart.reduce((s, l) => s + l.unit_price * l.quantity, 0);
+      const shipping = db.pos_cart.reduce((s, l) => s + (l.shipping || 0), 0);
+      const discount = db.pos_cart.reduce((s, l) => s + (l.discount || 0), 0);
+      const taxable = Math.max(0, subtotal - discount);
+      const tax = taxable * TAX_RATE;
+      const total = taxable + shipping + tax;
+
+      db.pos_cart.forEach(l => {
+        if (l.inventory_item_id) {
+          const inv = db.inventory_items.find(i => i.inventory_item_id === l.inventory_item_id);
+          if (inv) inv.quantity_on_hand = Math.max(0, inv.quantity_on_hand - l.quantity);
+        }
+      });
+
+      const invId = Math.max(9000, ...db.invoices.map(i => i.invoice_id)) + 1;
+      db.invoices.unshift({
+        invoice_id: invId,
+        customer_id: db.active_customer_id,
+        repair_order_id: null,
+        status: 'Paid',
+        payment_method: method,
+        created_at: new Date().toLocaleString(),
+        paid_at: new Date().toLocaleString(),
+        subtotal, shipping, discount, tax, total_amount: total,
+        items: db.pos_cart.map(l => ({ description: l.name, quantity: l.quantity, line_total: l.unit_price * l.quantity }))
+      });
+      db.pos_cart = [];
+      db.pos_selected_line_id = null;
+      saveDB();
+      showToast(`POS Sale Complete via ${method}! Invoice #${invId} created (UC-9, UC-12).`, 'success');
+      renderRoute();
+      openReceiptModal(invId);
+    }
+
+    /* -------------------- 9. ITEM LOOKUP (UC-3, UC-4, UC-5, UC-13) -------------------- */
+    function renderItemLookup() {
+      const filtered = db.inventory_items.filter(i => {
+        const matchCat = lookupCategory === 'All' || i.category === lookupCategory;
+        const q = lookupQuery.toLowerCase();
+        const matchQ = !q || i.name.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q) || i.upc.includes(q);
+        return matchCat && matchQ;
+      });
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Item Lookup &amp; Inventory (UC-3, UC-4, UC-5, UC-13)</h1>
+              <p class="text-xs text-slate-500">Search by name, SKU, or UPC barcode, reorder low stock, or push directly to the POS register.</p>
+            </div>
+            <button onclick="navigate('#employee/pos')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">&larr; Back to Sales POS</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3 items-center shadow-xs">
+            <input type="text" value="${lookupQuery}" oninput="lookupQuery=this.value; renderRoute();" placeholder="Search inventory by Name, SKU, or UPC barcode..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <select onchange="lookupCategory=this.value; renderRoute();" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+              <option value="All" ${lookupCategory === 'All' ? 'selected' : ''}>All Categories</option>
+              <option value="Apparel" ${lookupCategory === 'Apparel' ? 'selected' : ''}>Designer Apparel</option>
+              <option value="Merch" ${lookupCategory === 'Merch' ? 'selected' : ''}>Branded Merch</option>
+              <option value="NoAsthma" ${lookupCategory === 'NoAsthma' ? 'selected' : ''}>NoAsthma E-Bikes &amp; Gear</option>
+              <option value="TopBike" ${lookupCategory === 'TopBike' ? 'selected' : ''}>TopBike Bicycles</option>
+              <option value="Part" ${lookupCategory === 'Part' ? 'selected' : ''}>Workshop Parts</option>
+            </select>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                <tr>
+                  <th class="px-4 py-3">Item / Category</th>
+                  <th class="px-4 py-3">SKU / UPC</th>
+                  <th class="px-4 py-3">QOH / Reorder</th>
+                  <th class="px-4 py-3">Unit Price</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filtered.map(i => {
+                  const low = i.quantity_on_hand <= i.reorder_level;
+                  return `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-4 py-3">
+                        <div class="font-bold text-slate-900">${i.name}</div>
+                        <div class="text-[11px] text-slate-500">${i.category}</div>
+                      </td>
+                      <td class="px-4 py-3 font-mono text-[11px] text-slate-600">
+                        <div>${i.sku}</div>
+                        <div class="text-slate-400">UPC: ${i.upc}</div>
+                      </td>
+                      <td class="px-4 py-3">
+                        <span class="px-2 py-0.5 rounded-full font-bold ${low ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${i.quantity_on_hand} in stock</span>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Reorder at ${i.reorder_level}</div>
+                      </td>
+                      <td class="px-4 py-3 font-bold text-slate-900">${fmt(i.unit_price)}</td>
+                      <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                        <button onclick="reorderStock(${i.inventory_item_id})" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold">Reorder +10 (UC-5)</button>
+                        <button onclick="addInventoryItemToPOS(${i.inventory_item_id}, 1); navigate('#employee/pos');" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold">Add to POS</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function reorderStock(invId) {
+      const item = db.inventory_items.find(i => i.inventory_item_id === invId);
+      if (!item) return;
+      item.quantity_on_hand += 10;
+      saveDB();
+      showToast(`Purchase order placed: +10 units added to "${item.name}" (UC-5).`, 'success');
+      renderRoute();
+    }
+
+    /* -------------------- 10. REPAIR SYSTEM (MECHANIC TABLET) — MATCHES SKETCH -------------------- */
+    function renderRepairTablet() {
+      const ro = getActiveRepair();
+      const bike = db.bicycles.find(b => b.bicycle_id === ro.bicycle_id) || {};
+      const emp = getActiveEmployee();
+      const partsTotal = ro.quote.items.reduce((s, it) => s + it.unit_price * it.quantity, 0);
+      const grandTotal = partsTotal + ro.quote.labor_total;
+
+      return `
+        <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-lg overflow-hidden">
+          <!-- Top Accent -->
+          <div class="h-1.5 w-full flex">
+            <div class="w-1/2 bg-teal-600"></div>
+            <div class="w-1/2 bg-orange-500"></div>
+          </div>
+
+          <!-- Tablet Header Bar (Matches Sketch) -->
+          <div class="px-5 py-3.5 border-b-2 border-slate-300 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 uppercase">Bike #:</span>
+              <select onchange="db.active_repair_id=Number(this.value); saveDB(); renderRoute();" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono font-bold text-slate-900">
+                ${db.repair_orders.map(r => {
+                  const b = db.bicycles.find(x => x.bicycle_id === r.bicycle_id);
+                  return `<option value="${r.repair_order_id}" ${r.repair_order_id === ro.repair_order_id ? 'selected' : ''}>#${r.repair_order_id} — ${b ? b.serial_number : 'Bike'} (${r.status})</option>`;
+                }).join('')}
+              </select>
+            </div>
+            <div class="text-xs font-bold text-slate-800">
+              Repair Type: <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800">${ro.repair_type}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-800 font-mono">
+              Current Time in Shop: <span id="repair-shop-timer" class="text-orange-600">00:00:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold" title="${emp.name}">${emp.name.split(' ').map(n => n[0]).join('')}</div>
+            </div>
+          </div>
+
+          <!-- Split Body -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+            <!-- LEFT PANE (7 cols): Repair Parts List + Live Log -->
+            <div class="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r-2 border-slate-300">
+              <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-300 flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Repair Parts (${ro.quote.items.length})</span>
+                <span class="text-xs font-bold text-slate-700">Quote v${ro.quote.version}: ${fmt(grandTotal)}</span>
+              </div>
+              <div class="divide-y divide-slate-200 max-h-60 overflow-y-auto custom-scroll">
+                ${ro.quote.items.length === 0 ? `
+                  <div class="p-6 text-center text-xs text-slate-400">No parts added yet. Tap <strong>Add Parts</strong> on the right.</div>
+                ` : ro.quote.items.map((it, idx) => `
+                  <div class="px-4 py-3 flex items-center justify-between text-xs hover:bg-slate-50">
+                    <div>
+                      <div class="font-bold text-slate-900">${it.name}</div>
+                      <div class="text-slate-500">Qty: ${it.quantity} &times; ${fmt(it.unit_price)}</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="font-bold text-slate-900">${fmt(it.unit_price * it.quantity)}</span>
+                      <button onclick="removeRepairPart(${idx})" class="text-red-500 hover:text-red-700 font-bold">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Mechanic Activity Log -->
+              <div class="px-4 py-2 bg-slate-100 border-y border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                Service Log (UC-21) &bull; ${bike.model || ''} (${bike.wheel_size || ''})
+              </div>
+              <div class="flex-1 p-4 space-y-2 overflow-y-auto custom-scroll bg-slate-50/50 max-h-64">
+                ${ro.logs.map(l => `
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs">
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-0.5">
+                      <span class="font-bold text-slate-700">${l.employee}</span>
+                      <span>${l.timestamp}</span>
+                    </div>
+                    <div class="text-slate-700">${l.note}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- RIGHT PANE (5 cols): 2x4 Tablet Action Grid (Matches Sketch) -->
+            <div class="lg:col-span-5 flex flex-col bg-slate-50">
+              <div class="grid grid-cols-2 flex-1">
+                <button onclick="openAddRepairPartModal()" class="p-5 text-sm font-bold text-slate-900 bg-white hover:bg-teal-50 border-r border-b border-slate-300 transition">Add Parts<div class="text-[10px] font-normal text-slate-400 mt-1">UC-20</div></button>
+                <button onclick="openLogRepairModal()" class="p-5 text-sm font-bold text-slate-900 bg-white hover:bg-teal-50 border-b border-slate-300 transition">Log Information<div class="text-[10px] font-normal text-slate-400 mt-1">UC-21</div></button>
+                <button onclick="navigate('#employee/manuals')" class="p-5 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 border-r border-slate-300 transition">Repair Manuals<div class="text-[10px] font-normal text-slate-400 mt-1">UC-22</div></button>
+                <button onclick="openCompatibilityChartModal()" class="p-5 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition">Part Compatibility Charts<div class="text-[10px] font-normal text-slate-400 mt-1">UC-23</div></button>
+              </div>
+              <div class="h-2.5 bg-slate-200 border-y border-slate-300"></div>
+              <div class="grid grid-cols-2 flex-1">
+                <button onclick="openUpdateQuoteModal()" class="p-5 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 border-r border-slate-300 transition">Update Repair Quote<div class="text-[10px] font-normal text-slate-400 mt-1">UC-2</div></button>
+                <button onclick="openNewRepairModal()" class="p-5 text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition">Create Repair Order<div class="text-[10px] font-normal text-slate-400 mt-1">UC-1</div></button>
+              </div>
+              <div class="h-2.5 bg-slate-200 border-y border-slate-300"></div>
+              <div class="grid grid-cols-2 flex-1">
+                <button onclick="navigate('#employee/lookup')" class="p-5 text-sm font-bold text-slate-700 bg-white hover:bg-slate-100 border-r border-slate-300 transition">Check Parts QOH<div class="text-[10px] font-normal text-slate-400 mt-1">UC-4</div></button>
+                <button onclick="markRepairCompleted()" ${ro.status === 'Completed' ? 'disabled' : ''} class="p-5 text-sm font-extrabold text-white bg-teal-600 hover:bg-teal-700 disabled:bg-emerald-700/60 transition">${ro.status === 'Completed' ? 'Completed' : 'Mark Completed'}<div class="text-[10px] font-normal text-teal-100 mt-1">UC-24</div></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startRepairShopTimer() {
+      const update = () => {
+        const el = document.getElementById('repair-shop-timer');
+        if (!el) return;
+        const ro = getActiveRepair();
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(ro.created_at).getTime()) / 1000));
+        const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+        const s = String(diffSec % 60).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+      };
+      update();
+      repairTimerInterval = setInterval(update, 1000);
+    }
+
+    function openAddRepairPartModal() {
+      const parts = db.inventory_items.filter(i => i.category === 'Part');
+      const body = `
+        <div class="space-y-2">
+          ${parts.map(p => `
+            <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs">
+              <div>
+                <div class="font-bold text-slate-900">${p.name}</div>
+                <div class="text-slate-500 font-mono">SKU: ${p.sku} &bull; QOH: ${p.quantity_on_hand} &bull; ${fmt(p.unit_price)}</div>
+              </div>
+              <button onclick="addPartToActiveRepair(${p.inventory_item_id})" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold">Add Part</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      openModal('Add Parts from Inventory (UC-20)', body);
+    }
+
+    function addPartToActiveRepair(invId) {
+      const ro = getActiveRepair();
+      const inv = db.inventory_items.find(i => i.inventory_item_id === invId);
+      if (!inv || inv.quantity_on_hand <= 0) { showToast('Out of stock! Reorder in Item Lookup.', 'error'); return; }
+      const existing = ro.quote.items.find(i => i.inventory_item_id === invId);
+      if (existing) existing.quantity += 1;
+      else ro.quote.items.push({ inventory_item_id: inv.inventory_item_id, name: inv.name, quantity: 1, unit_price: inv.unit_price });
+      inv.quantity_on_hand -= 1;
+      ro.quote.version += 1;
+      saveDB();
+      closeModal();
+      showToast(`Added "${inv.name}" to Repair #${ro.repair_order_id} (UC-20).`, 'success');
+      renderRoute();
+    }
+
+    function removeRepairPart(idx) {
+      const ro = getActiveRepair();
+      const [removed] = ro.quote.items.splice(idx, 1);
+      if (removed) {
+        const inv = db.inventory_items.find(i => i.inventory_item_id === removed.inventory_item_id);
+        if (inv) inv.quantity_on_hand += removed.quantity;
+      }
+      saveDB();
+      renderRoute();
+    }
+
+    function openLogRepairModal() {
+      const body = `<textarea id="rep-log-text" rows="4" placeholder="Enter diagnostic notes, torque checks, or parts installed..." class="w-full p-3 rounded-xl border border-slate-300 text-xs"></textarea>`;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveRepairLog()" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold">Save Log (UC-21)</button>
+      `;
+      openModal('Log Repair Information (UC-21)', body, footer);
+    }
+
+    function saveRepairLog() {
+      const note = document.getElementById('rep-log-text').value.trim();
+      if (!note) return;
+      const ro = getActiveRepair();
+      ro.logs.push({
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        employee: getActiveEmployee().name,
+        note
+      });
+      saveDB();
+      closeModal();
+      showToast('Repair activity logged (UC-21).', 'success');
+      renderRoute();
+    }
+
+    function openUpdateQuoteModal() {
+      const ro = getActiveRepair();
+      const body = `
+        <div class="space-y-3 text-xs">
+          <div><label class="block font-bold mb-1">Labor Total ($)</label><input id="uq-labor" type="number" step="0.01" value="${ro.quote.labor_total}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" /></div>
+          <div><label class="block font-bold mb-1">Quote Status</label>
+            <select id="uq-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option ${ro.quote.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option ${ro.quote.status === 'Approved' ? 'selected' : ''}>Approved</option>
+              <option ${ro.quote.status === 'Revised' ? 'selected' : ''}>Revised</option>
+            </select>
+          </div>
+        </div>
+      `;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveRepairQuote()" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold">Update Quote (UC-2)</button>
+      `;
+      openModal(`Update Repair Quote v${ro.quote.version} (UC-2)`, body, footer);
+    }
+
+    function saveRepairQuote() {
+      const ro = getActiveRepair();
+      ro.quote.labor_total = Number(document.getElementById('uq-labor').value || 0);
+      ro.quote.status = document.getElementById('uq-status').value;
+      ro.quote.version += 1;
+      saveDB();
+      closeModal();
+      showToast(`Quote updated to v${ro.quote.version} (UC-2).`, 'success');
+      renderRoute();
+    }
+
+    function openNewRepairModal() {
+      const body = `
+        <div class="space-y-3 text-xs">
+          <div><label class="block font-bold mb-1">Select Bicycle</label>
+            <select id="nr-bike" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              ${db.bicycles.map(b => `<option value="${b.bicycle_id}">${b.model} (${b.serial_number})</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="block font-bold mb-1">Repair Type</label>
+            <select id="nr-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="Quick">Quick</option>
+              <option value="Full Tune-Up">Full Tune-Up</option>
+              <option value="Overhaul">Overhaul</option>
+            </select>
+          </div>
+          <div><label class="block font-bold mb-1">Initial Labor ($)</label><input id="nr-labor" type="number" value="65" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+      `;
+      const footer = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="createStaffRepairOrder()" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold">Create Order (UC-1)</button>
+      `;
+      openModal('Create New Repair Order (UC-1)', body, footer);
+    }
+
+    function createStaffRepairOrder() {
+      const bikeId = Number(document.getElementById('nr-bike').value);
+      const bike = db.bicycles.find(b => b.bicycle_id === bikeId);
+      const nextId = Math.max(1000, ...db.repair_orders.map(r => r.repair_order_id)) + 1;
+      db.repair_orders.unshift({
+        repair_order_id: nextId,
+        customer_id: bike ? bike.customer_id : 1,
+        bicycle_id: bikeId,
+        employee_id: db.active_employee_id,
+        repair_type: document.getElementById('nr-type').value,
+        status: 'In Progress',
+        created_at: new Date().toISOString(),
+        quote: { quote_id: 5000 + nextId, version: 1, labor_total: Number(document.getElementById('nr-labor').value || 65), status: 'Approved', items: [] },
+        logs: [{ timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), employee: getActiveEmployee().name, note: 'Repair order opened at mechanic bench.' }]
+      });
+      db.active_repair_id = nextId;
+      saveDB();
+      closeModal();
+      showToast(`Repair Order #${nextId} created (UC-1).`, 'success');
+      renderRoute();
+    }
+
+    function openCompatibilityChartModal() {
+      const body = `
+        <table class="w-full text-left text-xs border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100 text-slate-600">
+            <tr><th class="p-2.5">System</th><th class="p-2.5">Compatible Spec</th><th class="p-2.5">Incompatible With</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-2.5 font-bold">29" MTB Wheelset</td><td class="p-2.5">29" x 2.1–2.6" Tires, Boost 148mm Hub</td><td class="p-2.5 text-red-600">700c Road Tubes / 27.5" Rims</td></tr>
+            <tr><td class="p-2.5 font-bold">Hydraulic Disc Brakes</td><td class="p-2.5">160/180/203mm 6-Bolt or Centerlock Rotors</td><td class="p-2.5 text-red-600">Rim Brake Calipers</td></tr>
+            <tr><td class="p-2.5 font-bold">12-Speed Drivetrain</td><td class="p-2.5">12-Speed HollowPin Chain &amp; 10-52T Cassette</td><td class="p-2.5 text-red-600">9/10/11-Speed Shifters</td></tr>
+          </tbody>
+        </table>
+      `;
+      openModal('Part Compatibility Reference Chart (UC-23)', body);
+    }
+
+    function markRepairCompleted() {
+      const ro = getActiveRepair();
+      if (ro.status === 'Completed') return;
+      ro.status = 'Completed';
+      ro.logs.push({
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        employee: getActiveEmployee().name,
+        note: 'Repair finalized, safety test ride passed, customer invoice generated.'
+      });
+
+      const subtotal = ro.quote.items.reduce((s, i) => s + i.unit_price * i.quantity, 0) + ro.quote.labor_total;
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + tax;
+      const invId = Math.max(9000, ...db.invoices.map(i => i.invoice_id)) + 1;
+
+      db.invoices.unshift({
+        invoice_id: invId,
+        customer_id: ro.customer_id,
+        repair_order_id: ro.repair_order_id,
+        status: 'Unpaid',
+        payment_method: null,
+        created_at: new Date().toLocaleString(),
+        paid_at: null,
+        subtotal, shipping: 0, discount: 0, tax, total_amount: total,
+        items: [
+          ...ro.quote.items.map(i => ({ description: i.name, quantity: i.quantity, line_total: i.unit_price * i.quantity })),
+          { description: `Workshop Labor (${ro.repair_type})`, quantity: 1, line_total: ro.quote.labor_total }
+        ]
+      });
+
+      saveDB();
+      showToast(`Repair #${ro.repair_order_id} completed! Invoice #${invId} (${fmt(total)}) generated (UC-24).`, 'success');
+      renderRoute();
+    }
+
+    /* -------------------- 11. REPAIR MANUALS (UC-22) -------------------- */
+    function renderRepairManuals() {
+      const manuals = [
+        { title: 'Hydraulic Disc Brake Bleed & Rotor Alignment', torque: 'Rotor Bolts: 6 Nm | Caliper Mount: 8 Nm', steps: ['Remove wheel and inspect pad thickness (min 0.5mm).', 'Install bleed block and attach mineral oil syringe.', 'Flush line until zero air bubbles remain; wipe rotor with isopropyl alcohol.'] },
+        { title: '12-Speed Drivetrain Indexing & Chain Sizing', torque: 'Derailleur Hanger: 10 Nm | Cassette Lockring: 40 Nm', steps: ['Measure chain wear with 0.5% / 0.75% gauge.', 'Set H and L limit screws before tensioning shift cable.', 'Adjust B-tension gap to 15mm using manufacturer gauge.'] },
+        { title: 'NoAsthma E-Bike Torque Sensor & Battery Diagnostics', torque: 'Motor Mount Bolts: 22 Nm', steps: ['Verify battery firmware and cell balance via USB-C port.', 'Clean magnetic cadence ring and recalibrate zero-torque offset.', 'Perform 5-minute load test on shop stand.'] }
+      ];
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Workshop Repair Manuals (UC-22)</h1>
+              <p class="text-xs text-slate-500">Official NoAsthma torque specs, tool lists, and step-by-step service procedures.</p>
+            </div>
+            <button onclick="navigate('#employee/repair')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">&larr; Back to Repair Tablet</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${manuals.map(m => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+                <h3 class="text-base font-bold text-slate-900">${m.title}</h3>
+                <div class="p-2.5 rounded-lg bg-teal-50 border border-teal-200 text-[11px] font-mono font-bold text-teal-800">${m.torque}</div>
+                <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-600">
+                  ${m.steps.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------- 12. BOOTSTRAP -------------------- */
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+  </script>
+</body>
+</html>
