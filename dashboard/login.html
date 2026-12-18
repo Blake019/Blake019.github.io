@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Dashboard</h1>
+    <form id="loginForm" action="/dashboard/login" method="POST">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password">
+      <button type="submit">Unlock dashboard</button>
+    </form>
+    <p id="error" class="error" aria-live="polite"></p>
+    <p class="hint">This password is stored server-side. Your browser may offer to save it.</p>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error') === '1') {
+      document.getElementById('error').textContent = 'Incorrect password. Please try again.';
+    }
+  </script>
+</body>
+</html>
