@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Good morning, Blake</h1>
+      <p id="currentDate"></p>
+    </div>
+    <a href="/dashboard/logout" class="logout">Log out</a>
+  </header>
+
+  <main>
+    <section class="card" id="weather">
+      <h2>Weather — Simi Valley, CA</h2>
+      <div id="weatherContent">Loading…</div>
+    </section>
+
+    <section class="card" id="calendar">
+      <h2>Today's Calendar</h2>
+      <div id="calendarContent">
+        <p class="muted">Google Calendar integration coming soon.</p>
+        <p class="muted small">Set up Google Calendar API credentials in Cloudflare Pages environment variables to show today's events.</p>
+      </div>
+    </section>
+
+    <section class="card" id="ieee">
+      <h2>IEEE / IEEE-CIS Volunteer Opportunities</h2>
+      <div id="ieeeContent">Loading…</div>
+      <p class="muted small"><a class="plain-link" href="https://cis.ieee.org/activities/membership-activities/young-professionals/upcoming-events" target="_blank" rel="noopener noreferrer">View all upcoming events on ieee-cis.org</a></p>
+    </section>
+
+    <section class="card" id="links">
+      <h2>Daily Links</h2>
+      <p class="muted small">Checkboxes reset automatically each day.</p>
+      <ul id="linksList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
